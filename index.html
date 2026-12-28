@@ -159,6 +159,12 @@ section{margin-top:66px;border-top:1px solid var(--line);padding-top:36px}
   .row-head{flex-wrap:wrap;gap:2px 14px}
   .row .when{margin-left:auto}
 }
+.sample-name{flex:1;min-width:0;padding:2px 0}
+.sample-name .org{color:var(--accent);font-weight:500;font-size:17.5px}
+.sample-name:hover{text-decoration:none}
+.sample-name:hover .org{text-decoration:underline;text-underline-offset:3px}
+.sample-name .role-name{color:var(--muted);font-size:15.5px;margin-left:10px}
+.sample-desc{margin-top:6px;color:var(--muted);font-size:16.5px}
 
 /* project filters */
 .filters{display:flex;flex-wrap:wrap;gap:4px 0;margin:2px 0 8px}
@@ -384,6 +390,7 @@ footer .copy{margin-top:20px;font-family:"IBM Plex Mono",monospace;font-size:12.
     <ul>
         <li><a href="#home" data-nav="home">Home</a></li>
         <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#selected-work" data-nav="selected-work">Selected work</a></li>
         <li><a href="#posts" data-nav="posts">Posts</a></li>
         <li><a href="#experience" data-nav="experience">Experience</a></li>
         <li><a href="#music" data-nav="music">Music</a></li>
@@ -510,7 +517,7 @@ footer .copy{margin-top:20px;font-family:"IBM Plex Mono",monospace;font-size:12.
 </section>
 
 <section id="projects">
-  <div class="sec-head"><h2>Selected work</h2><button class="aside" type="button" data-expand-all="projects">All projects →</button></div>
+  <div class="sec-head"><h2>Projects</h2><button class="aside" type="button" data-expand-all="projects">All projects →</button></div>
   <div class="filters" role="group" aria-label="Filter projects">
     <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
     <button class="filter-btn" type="button" data-filter="tech" aria-pressed="false">Tech</button>
@@ -585,6 +592,41 @@ footer .copy{margin-top:20px;font-family:"IBM Plex Mono",monospace;font-size:12.
       <div class="row-detail" hidden>
         <p>This channel starts with African mythology and works outward from there. Episodes include “The Yoruba Gods Explained: Shango, Oshun, Ogun, Eshu and the 401 Orisha” and “Who Is the Most Powerful Greek God? (Not Zeus)”.</p>
       </div>
+    </li>
+  </ul>
+</section>
+
+<section id="selected-work">
+  <div class="sec-head"><h2>Selected work</h2><span class="aside">sample sites</span></div>
+  <p class="lede">These are sample sites I built to show the kind of website I can make. The businesses are made up, but the sites are real and you can open each one.</p>
+  <ul class="rows">
+    <li class="row">
+      <div class="row-head">
+        <a class="sample-name" href="https://urfada11.github.io/restaurant/" target="_blank" rel="noopener"><span class="org">Ember &amp; Palm</span><span class="role-name">Restaurant sample</span></a>
+        <a class="visit" href="https://urfada11.github.io/restaurant/" target="_blank" rel="noopener">Visit ↗</a>
+      </div>
+      <p class="sample-desc">A restaurant website with the menu and a way for customers to book a table.</p>
+    </li>
+    <li class="row">
+      <div class="row-head">
+        <a class="sample-name" href="https://urfada11.github.io/salon/" target="_blank" rel="noopener"><span class="org">Glow &amp; Grace Salon</span><span class="role-name">Salon sample</span></a>
+        <a class="visit" href="https://urfada11.github.io/salon/" target="_blank" rel="noopener">Visit ↗</a>
+      </div>
+      <p class="sample-desc">A salon website with services, prices and a booking form.</p>
+    </li>
+    <li class="row">
+      <div class="row-head">
+        <a class="sample-name" href="https://urfada11.github.io/church/" target="_blank" rel="noopener"><span class="org">Living Grace Chapel</span><span class="role-name">Church sample</span></a>
+        <a class="visit" href="https://urfada11.github.io/church/" target="_blank" rel="noopener">Visit ↗</a>
+      </div>
+      <p class="sample-desc">A church website with service times and information for visitors.</p>
+    </li>
+    <li class="row">
+      <div class="row-head">
+        <a class="sample-name" href="https://urfada11.github.io/studio/" target="_blank" rel="noopener"><span class="org">Billy Etebu Web Studio</span><span class="role-name">Showcase</span></a>
+        <a class="visit" href="https://urfada11.github.io/studio/" target="_blank" rel="noopener">Visit ↗</a>
+      </div>
+      <p class="sample-desc">A page that brings the samples together and shows what I charge to build a site.</p>
     </li>
   </ul>
 </section>
@@ -991,7 +1033,7 @@ I am interested in AI data annotation and evaluation. I am also interested in la
         }
       });
     }, {rootMargin:'-30% 0px -60% 0px'});
-    ['home','projects','posts','experience','music','books','cv','contact'].forEach(function(id){
+    ['home','projects','selected-work','posts','experience','music','books','cv','contact'].forEach(function(id){
       var el = document.getElementById(id);
       if(el) spy.observe(el);
     });
@@ -1001,7 +1043,12 @@ I am interested in AI data annotation and evaluation. I am also interested in la
   var items = [
     {label:'Home', kind:'Section', href:'#home'},
     {label:'Experience', kind:'Section', href:'#experience'},
-    {label:'Selected work / Projects', kind:'Section', href:'#projects'},
+    {label:'Projects', kind:'Section', href:'#projects'},
+    {label:'Selected work', kind:'Section', href:'#selected-work'},
+    {label:'Ember & Palm, restaurant sample', kind:'Sample site', href:'https://urfada11.github.io/restaurant/'},
+    {label:'Glow & Grace Salon sample', kind:'Sample site', href:'https://urfada11.github.io/salon/'},
+    {label:'Living Grace Chapel, church sample', kind:'Sample site', href:'https://urfada11.github.io/church/'},
+    {label:'Billy Etebu Web Studio', kind:'Sample site', href:'https://urfada11.github.io/studio/'},
     {label:'Writing', kind:'Section', href:'#posts'},
     {label:'Books', kind:'Section', href:'#books'},
     {label:'Music', kind:'Section', href:'#music'},
