@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pencil &amp; Profit — Business &amp; money, drawn simple</title>
+<meta name="description" content="Plain articles about saving, banks, debt and how businesses make money. The written companion to the Pencil & Profit YouTube channel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Libre+Franklin:wght@400;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfbf7; --ink:#17202b; --muted:#5b6572; --line:#d9dde2;
+  --pencil:#f2b705; --pete:#178a4c; --bruno:#e86a17; --card:#ffffff;
+  --wash:#f1f4f6; --math:#eef7f0; --shadow:0 10px 30px rgba(23,32,43,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#12161c;--ink:#eef1f4;--muted:#a7b0ba;--line:#2b333e;--card:#1a2029;--wash:#1d242f;--math:#17251c;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.wordmark{font-weight:900;letter-spacing:-.03em;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.wordmark span{color:var(--pete)}
+.topnav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.topnav a,.topnav button{padding:9px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;border:0;background:none;color:var(--ink)}
+.topnav a:hover,.topnav button:hover{background:var(--wash)}
+.yt{background:var(--ink)!important;color:var(--paper)!important}
+.pilot{font-family:Caveat,cursive;font-size:1.05rem;color:var(--bruno);transform:rotate(-2deg)}
+.hero{padding:52px 0 34px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;background-position:center;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 30%,var(--paper) 82%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:var(--pete)}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:.98;letter-spacing:-.045em;margin:12px 0 16px}
+h1 em{font-style:normal;box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--pencil) 55%,transparent)}
+.lede{font-family:"Source Serif 4",Georgia,serif;font-size:1.22rem;line-height:1.55;color:var(--muted);max-width:620px;margin:0 0 24px}
+.search{display:flex;gap:10px;max-width:620px}
+.search input{flex:1;min-height:50px;border:1.5px solid var(--ink);border-radius:12px;padding:0 16px;background:var(--card);color:var(--ink);font-size:1rem;min-width:0}
+.search button{background:var(--pencil);border:1.5px solid var(--ink);border-radius:12px;padding:0 20px;font-weight:900;color:#17202b}
+.cast{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--pencil);padding:20px}
+.cast svg{width:100%;height:auto;display:block}
+.cast-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.cast-grid div{border-top:3px solid var(--line);padding-top:10px}
+.cast-grid .pete{border-color:var(--pete)} .cast-grid .bruno{border-color:var(--bruno)}
+.cast-grid b{display:block}.cast-grid span{color:var(--muted);font-size:.9rem;line-height:1.4;display:block;margin-top:3px}
+section{padding:38px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.035em;margin:0}
+.sec-head p{color:var(--muted);margin:6px 0 0;max-width:560px;line-height:1.5}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:800}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.articles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s;width:100%}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card:first-child{grid-column:1/-1;background:var(--ink);color:var(--paper)}
+.card:first-child .dek,.card:first-child .meta{color:#c7ced6}
+.card .num{font-family:Caveat,cursive;font-size:1.25rem;color:var(--bruno)}
+.card:first-child .num{color:var(--pencil)}
+.cat{align-self:flex-start;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:4px 10px}
+.card h3{font-size:1.45rem;line-height:1.18;letter-spacing:-.025em;margin:0}
+.card:first-child h3{font-size:clamp(1.8rem,4vw,2.6rem);max-width:760px}
+.dek{font-family:"Source Serif 4",Georgia,serif;color:var(--muted);line-height:1.55;margin:0;font-size:1.02rem}
+.meta{margin-top:auto;color:var(--muted);font-size:.88rem;font-weight:700;display:flex;gap:14px;flex-wrap:wrap;padding-top:8px}
+.empty{display:none;border:1.5px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+.adslot{border:2px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--muted);background:var(--wash)}
+.adslot b{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:6px}
+.adslot span{font-family:Caveat,cursive;font-size:1.2rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.about h2{font-size:2rem;letter-spacing:-.03em;margin:0 0 14px}
+.about p{font-family:"Source Serif 4",Georgia,serif;font-size:1.08rem;line-height:1.65;color:var(--muted)}
+.rules{display:grid;gap:12px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rule b{display:block;margin-bottom:5px}.rule span{color:var(--muted);line-height:1.5}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);line-height:1.6;font-size:.94rem}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+footer b{color:var(--ink)}
+/* article */
+#articleView{display:none}
+.progress{position:fixed;top:0;left:0;height:4px;background:var(--pencil);width:0;z-index:40}
+.back{border:0;background:none;font-weight:900;color:var(--pete);padding:10px 0}
+.article{max-width:760px;margin:0 auto;padding:26px 20px 60px}
+.article .cat{color:var(--pete)}
+.article h1{font-size:clamp(2.1rem,6vw,3.5rem);margin:16px 0}
+.article .standfirst{font-family:"Source Serif 4",Georgia,serif;font-size:1.28rem;line-height:1.55;color:var(--muted)}
+.byline{display:flex;flex-wrap:wrap;gap:10px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:24px 0;font-weight:700;font-size:.92rem;color:var(--muted)}
+.byline a{color:var(--pete)}
+.body{font-family:"Source Serif 4",Georgia,serif;font-size:1.13rem;line-height:1.78}
+.body p{margin:0 0 1.15em}
+.body h2{font-family:"Libre Franklin",sans-serif;font-size:1.5rem;letter-spacing:-.025em;line-height:1.25;margin:1.7em 0 .55em}
+.body h3{font-family:"Libre Franklin",sans-serif;font-size:1.12rem;margin:1.5em 0 .4em}
+.math{background:var(--math);border:1.5px solid var(--pete);border-radius:16px;padding:20px 22px;margin:26px 0;font-family:"Libre Franklin",sans-serif;font-size:1rem;line-height:1.6}
+.math b.title{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;color:var(--pete);margin-bottom:8px}
+.math .big{font-size:1.35rem;font-weight:900;letter-spacing:-.02em}
+.tablewrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-family:"Libre Franklin",sans-serif;font-size:.95rem;background:var(--card)}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--wash);font-size:.8rem;text-transform:uppercase;letter-spacing:.07em}
+tr:last-child td{border-bottom:0}
+.note{border-left:4px solid var(--pencil);padding:4px 0 4px 16px;color:var(--muted)}
+.sources{border-top:1px solid var(--line);margin-top:40px;padding-top:22px;font-size:.95rem;line-height:1.6;color:var(--muted)}
+.sources h2{font-size:1.1rem;color:var(--ink)}
+.sources li{margin-bottom:8px;word-break:break-word}
+.sources a{color:var(--pete);font-weight:700}
+.watch{display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--paper);border-radius:16px;padding:20px;margin:30px 0;text-decoration:none}
+.watch .play{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#e62117;display:grid;place-items:center;color:#fff;font-size:1.1rem}
+.watch b{display:block}.watch span{color:#c7ced6;font-size:.92rem}
+.next{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--ink)}
+.next small{font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--bruno)}
+.next b{display:block;font-size:1.3rem;margin-top:6px;letter-spacing:-.02em}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .topbar .wrap{gap:8px}
+  .wordmark{font-size:1rem}
+  .topnav{gap:2px}
+  .topnav a,.topnav button{padding:8px 10px;font-size:.85rem;white-space:nowrap}
+  .hero{padding-top:34px}.hero .wrap,.about{grid-template-columns:1fr}
+  .articles{grid-template-columns:1fr}.card:first-child{grid-column:auto}
+  .topnav button{display:none}.pilot{display:none}
+  .search{flex-direction:column}.search button{min-height:48px}
+  footer .wrap{grid-template-columns:1fr}
+  .body{font-size:1.07rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar"><div class="wrap">
+  <a class="wordmark" href="#" id="homeLink">Pencil <span>&amp;</span> Profit</a>
+  <span class="pilot">pilot version</span>
+  <nav class="topnav">
+    <button id="navArticles">Articles</button>
+    <button id="navAbout">About</button>
+    <a class="yt" href="https://www.youtube.com/@PencilAndProfitHQ" target="_blank" rel="noopener">Watch on YouTube</a>
+  </nav>
+</div></header>
+
+<main id="homeView">
+  <div class="hero"><div class="wrap">
+    <div>
+      <div class="eyebrow">Business &amp; money, drawn simple</div>
+      <h1>Money questions, answered with <em>the math shown.</em></h1>
+      <p class="lede">Short, plain articles that pair with the Pencil &amp; Profit videos. No guru talk and no stock picks. Just how saving, banks, debt and business actually work, one question at a time.</p>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Search a question, like banks or car payments" aria-label="Search articles">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <aside class="cast" aria-label="Meet Pete and Bruno">
+      <svg viewBox="0 0 420 190" role="img" aria-label="Pete with a green tie and Bruno with an orange cap, drawn as stick figures">
+        <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+          <circle cx="105" cy="42" r="24" fill="none"/><path d="M105 66v62M105 84l-34 28M105 84l36 20M105 128l-30 48M105 128l32 48"/>
+          <circle cx="315" cy="42" r="24" fill="none"/><path d="M315 66v62M315 84l-36 20M315 84l34 28M315 128l-32 48M315 128l30 48"/>
+        </g>
+        <path d="M98 68h14l-3 34-4 12-4-12z" fill="#178a4c"/>
+        <path d="M288 34a27 27 0 0 1 54 0z" fill="#e86a17"/><rect x="330" y="30" width="34" height="8" rx="4" fill="#e86a17"/>
+        <text x="105" y="188" text-anchor="middle" font-family="Caveat" font-size="24" fill="#178a4c">saves first</text>
+        <text x="315" y="188" text-anchor="middle" font-family="Caveat" font-size="24" fill="#e86a17">spends first</text>
+      </svg>
+      <div class="cast-grid">
+        <div class="pete"><b>Pete</b><span>Green tie. He pays himself first, then spends what is left.</span></div>
+        <div class="bruno"><b>Bruno</b><span>Orange cap. He spends first, then saves what is left. Usually nothing.</span></div>
+      </div>
+    </aside>
+  </div></div>
+
+  <section id="articles"><div class="wrap">
+    <div class="sec-head"><div><h2>Start with a question</h2><p>Five articles from the first five videos. Each one stands on its own, and each one shows its working.</p></div></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="articles" id="articleList"></div>
+    <div class="empty" id="emptyState">No article matches that yet. Try a shorter word, like “bank”, “car” or “save”.</div>
+  </div></section>
+
+  <div class="wrap"><div class="adslot"><b>Ad space, later</b><span>This empty box is where an ad would sit if the site grows. Nothing is sold here yet.</span></div></div>
+
+  <section id="about"><div class="wrap about">
+    <div>
+      <h2>How this site fits the channel</h2>
+      <p>Pencil &amp; Profit started as a YouTube channel with two stickmen and one rule: show the math on screen. This site is the written side of the same idea. Every article begins as a video, then gets rewritten for reading, with the numbers laid out in tables you can check at your own pace.</p>
+      <p>Some people would rather watch Pete and Bruno act it out. Some would rather read it quietly and copy the numbers into their own budget. Both routes lead to the same place, and each article links back to its video.</p>
+      <p><a href="https://www.youtube.com/@PencilAndProfitHQ" target="_blank" rel="noopener" style="font-weight:900;color:var(--pete)">Visit the YouTube channel</a></p>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Plain words first</b><span>If a term needs explaining, the article explains it before using it again.</span></div>
+      <div class="rule"><b>Math you can check</b><span>Every claim with a number shows how the number was reached, and says when it is only an example.</span></div>
+      <div class="rule"><b>Sources at the end</b><span>Real figures come from real reports, and the links sit at the bottom of each article.</span></div>
+      <div class="rule"><b>No promises</b><span>Nothing here tells you what to buy. It explains how things work so you can decide for yourself.</span></div>
+    </div>
+  </div></section>
+</main>
+
+<main id="articleView"><article class="article" id="articleBody"></article></main>
+
+<footer><div class="wrap">
+  <div><b>Pencil &amp; Profit</b><br>Business &amp; money, drawn simple. Written companion to the <a href="https://www.youtube.com/@PencilAndProfitHQ" target="_blank" rel="noopener">YouTube channel</a>.</div>
+  <div>This site is for education only. It is not financial advice, and it does not recommend any product, account or investment. Examples use round numbers to show how the math works. Your own situation, rates and taxes will be different, so check the real figures before you act.</div>
+</div></footer>
+
+<script>
+var CHANNEL = "https://www.youtube.com/@PencilAndProfitHQ";
+var ARTICLES = [
+{
+ id:"first-1000", cat:"Saving", ep:"Episode 01",
+ title:"How much difference does your first $1,000 saved make?",
+ dek:"It will not make you rich. It does something more useful. It proves the system works, and it starts a clock that Bruno keeps resetting.",
+ video:"https://www.youtube.com/watch?v=cxobF8ddZh8", videoTitle:"How Everything Changes After Your First $1,000",
+ body:`
+ <p>People often treat the first $1,000 like a finish line. It is not. A thousand dollars, on its own, will not change your life, pay off a house or retire you early. What it changes is your position. Before it, every surprise goes on a card or becomes a loan. After it, a surprise is annoying instead of dangerous. That is the real difference, and it is bigger than the amount suggests.</p>
+ <p>Meet Pete and Bruno. They earn the same salary. Pete moves $300 into savings on payday, before he spends anything. Bruno spends first and plans to save whatever is left at the end of the month. Most months, nothing is left. Neither man is smarter than the other. The only difference is the order.</p>
+ <h2>The first $1,000 is a buffer, not a fortune</h2>
+ <p>The Federal Reserve asks American adults every year how they would handle a surprise $400 expense. In its most recent survey, 63 percent said they would cover it with cash or its equivalent. That also means a large share of adults would borrow, sell something, or could not pay it at all. A $1,000 buffer puts a normal bad week, a car repair, a broken phone, a smaller paycheck, back into the category of problems you solve with money you already have.</p>
+ <p>There is a second effect that is harder to see. Saving the first $1,000 proves that your budget can produce a surplus. Pete does not need willpower every day. He needs one automatic transfer on payday. Once that transfer exists, raising it later is a small edit, not a new habit.</p>
+ <h2>What the math does after that</h2>
+ <p>Now let the habit run. Suppose Pete keeps saving $300 a month and the money earns an average of 8 percent a year. That rate is an example for the math, not a promise. Markets go down as well as up, and a savings account will usually pay less. The point is to see what time does to a steady amount.</p>
+ <div class="math"><b class="title">The math</b><span class="big">$300 a month for 20 years at 8% a year grows to about $176,706.</span><br>Pete put in $72,000 of his own money. The other $104,706 came from growth on growth, which is compound interest doing the heavy lifting in the later years.</div>
+ <p>Look at the shape of that, because the shape is the lesson. In the first year, Pete saves $3,600 and earns almost nothing on it. It feels pointless, and this is where most people quit. But the balance keeps rising, and each year the growth is calculated on a bigger pile. Eventually the growth in a single year passes the $3,600 Pete adds himself. That moment has a name in the video. It is the crossover point, and for Pete it arrives when the balance passes about $45,000, because 8 percent of $45,000 is $3,600. From there, his money is adding more each year than he is.</p>
+ <div class="tablewrap"><table><tr><th>Pete saves $300 a month</th><th>He put in</th><th>Balance at 8% a year</th></tr>
+ <tr><td>After 5 years</td><td>$18,000</td><td>about $22,000</td></tr>
+ <tr><td>After 10 years</td><td>$36,000</td><td>about $54,900</td></tr>
+ <tr><td>After 20 years</td><td>$72,000</td><td>about $176,700</td></tr></table></div>
+ <h2>What waiting costs Bruno</h2>
+ <p>Bruno is not lazy. He fully intends to start, just later, when money feels less tight. Say he waits ten years and then saves the same $300 a month for the next ten. He puts in $36,000 and ends with about $54,900. Pete, who started at once, ends with about $176,700. Bruno saved half as much of his own money, but he ends with less than a third of Pete's balance. The missing ingredient was not effort. It was the first ten years, when the balance looked too small to matter.</p>
+ <p>Even the first $1,000 alone, left untouched, shows the same pattern. At 8 percent a year it becomes about $2,159 in ten years and about $4,661 in twenty, without another dollar added. In a savings account paying 4 percent, it becomes about $2,191 in twenty years. Either way, money that exists can grow. Money that was spent cannot.</p>
+ <h2>So how much difference does it make?</h2>
+ <p>The honest answer is that the first $1,000 matters less as money and more as a start. It covers the kind of emergency that pushes people into expensive debt. It proves your payday routine works. And it starts the clock early, which is the one advantage you cannot buy back later. Pete and Bruno earn the same. Twenty years later, they do not live the same. The difference began with a small amount, moved first, on an ordinary payday.</p>
+ <p class="note">The 8 percent and 4 percent figures in this article are examples used to show the arithmetic. They are not predictions, and real returns vary and can be negative.</p>`,
+ sources:[
+  ["Federal Reserve, Economic Well-Being of U.S. Households, savings and investments section","https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm"],
+  ["Pencil & Profit, Episode 01 video","https://www.youtube.com/watch?v=cxobF8ddZh8"]
+ ]
+},
+{
+ id:"banks", cat:"Banks", ep:"Episode 02",
+ title:"How do banks actually make money?",
+ dek:"Your savings are not sitting in a vault with your name on them. A bank is a business that buys money cheaply and sells it for more.",
+ video:"https://youtu.be/db2qJxHkyqI", videoTitle:"How Banks Actually Make Money (It's Not Your Savings)",
+ body:`
+ <p>Picture a bank vault. In most people's minds, their savings sit inside it, stacked and labelled, waiting to be collected. That picture is comforting and mostly wrong. A bank does not earn money by guarding cash. It earns money by moving it. Your deposit is raw material, and the bank puts it to work the same day.</p>
+ <p>Here is the basic trade. The bank pays you a small amount of interest to keep your money with it. Then it lends money out at a higher rate to people buying homes, cars and businesses. The gap between what it pays you and what it charges borrowers is called the spread, and it is the heart of the business.</p>
+ <h2>The spread, in plain numbers</h2>
+ <div class="math"><b class="title">The math</b><span class="big">Pay 1% on deposits, charge 7% on loans, keep the 6% gap.</span><br>On $1,000, that is $10 paid to the saver and $70 charged to the borrower. The $60 difference is not all profit. It has to cover staff, buildings, technology and the loans that never get repaid.</div>
+ <p>Scale that up and the model becomes clear. A bank holding billions in deposits does not need a huge gap on each dollar. A few percentage points, earned on a very large pile of money, year after year, adds up to serious income. This is also why the interest on your savings account is usually low. From the bank's side, your deposit is a cost. It will pay enough to keep you, and not much more.</p>
+ <p>One more thing surprises people. When a bank makes a loan, it does not take banknotes out of someone else's account and hand them over. In modern banking, lending creates a new deposit in the borrower's account. Your savings still matter, because the bank needs stable funding and must follow rules about how much it can lend against what it holds. But the vault picture, where every loan is matched by cash in a box, belongs to another century.</p>
+ <h2>Fees and card payments</h2>
+ <p>The spread is not the only income. Banks charge fees for accounts, overdrafts, wires and late payments. Each fee looks small. Across millions of customers, small is plenty.</p>
+ <p>Then there is the card in your pocket. When you pay a shop by card, the shop does not receive the full amount. A slice, often around 2 percent in a typical example, is shared between the payment networks and the banks involved. The part that goes to the bank that issued your card is called interchange. On a $100 purchase, roughly $2 might be divided up this way. You never see it, the shop prices it in, and it happens billions of times a year. This is why banks happily offer cashback and points. They are sharing a fee you were already helping to pay.</p>
+ <h2>The most profitable loan is the one you carry</h2>
+ <p>Credit cards deserve their own paragraph, because the rate is startling. Federal Reserve data puts the average interest rate on card accounts that were charged interest at 22.36 percent. Read that against the 1 percent a saver might earn on deposits and the business model snaps into focus.</p>
+ <div class="math"><b class="title">The math</b><span class="big">Carrying a $5,000 card balance at 22.36% costs about $1,118 in interest over a year.</span><br>That is before any new spending, and it assumes the balance stays put. Paying only the minimum stretches it out and costs more.</div>
+ <p>Bruno, who spends first, is the customer this system loves. He carries a balance, pays interest every month and occasionally triggers a fee. Pete, who pays in full, costs the bank money in rewards and earns it only the interchange slice. Both men bank at the same place. Only one of them is funding the other's points.</p>
+ <h2>Is your money safe while they do this?</h2>
+ <p>It is fair to ask. If the bank lends your deposit out, what happens if the bank fails? In the United States, deposits at an insured bank are protected by the FDIC up to $250,000 per depositor, per bank, for each ownership category. That insurance is exactly why people can leave money in a bank without checking its loan book every morning. It covers deposits, not investments, and the limit is worth knowing if your balance ever grows large.</p>
+ <p>So a bank makes money the way many businesses do. It buys something at one price and sells it at another. The something is money itself, the markup is the spread, and fees and card payments add a second and third stream on top. None of this is a secret or a scam. It is simply a trade, and it helps to know which side of it you are on.</p>`,
+ sources:[
+  ["FDIC, Understanding Deposit Insurance","https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance"],
+  ["Federal Reserve G.19 card rate, reported by LendNavigator","https://lendnavigator.com/guides/average-credit-card-interest-rate"],
+  ["Pencil & Profit, Episode 02 video","https://youtu.be/db2qJxHkyqI"]
+ ]
+},
+{
+ id:"monthly-payments", cat:"Debt", ep:"Episode 03",
+ title:"Why do monthly payments keep you broke?",
+ dek:"A payment can look small and still be expensive. Stretching a loan lowers the monthly number and raises the total, every single time.",
+ video:"https://youtu.be/TC50DQjFX8w", videoTitle:"The Monthly Payment Trap (Why 'Per Month' Keeps You Broke)",
+ body:`
+ <p>Nobody sells you a car anymore. They sell you a payment. The price on the windscreen is big and frightening, so the conversation quickly moves to a smaller, friendlier number. Four hundred and fifty five dollars a month. That sounds manageable. It is meant to. The question nobody asks out loud is, for how many months, and what does the whole thing cost by the end?</p>
+ <p>That gap, between the monthly number and the total number, is where a lot of household money quietly disappears. Bruno lives in that gap. Pete has learned to ask for the total first.</p>
+ <h2>The same car at three lengths</h2>
+ <p>Take a $30,000 car loan at 7 percent interest. The rate stays the same. Only the length changes. Watch what happens to the payment, and then watch what happens to the total.</p>
+ <div class="tablewrap"><table><tr><th>Loan length</th><th>Monthly payment</th><th>Total paid</th><th>Interest</th></tr>
+ <tr><td>60 months (5 years)</td><td>about $594</td><td>about $35,642</td><td>about $5,642</td></tr>
+ <tr><td>72 months (6 years)</td><td>about $511</td><td>about $36,826</td><td>about $6,826</td></tr>
+ <tr><td>84 months (7 years)</td><td>about $453</td><td>about $38,034</td><td>about $8,034</td></tr></table></div>
+ <p>The 84 month payment is about $141 a month lower than the 60 month payment. That is the number the salesperson leads with. The number that matters is at the other end. Bruno pays about $2,392 more in interest for the exact same car, and he is still paying for it in year seven, when the car is old and worth far less than he may still owe. Consumer protection guidance makes the same point in plain language. A longer loan lowers the payment, raises the total cost, and keeps you owing more than the car is worth for longer.</p>
+ <div class="math"><b class="title">The math</b><span class="big">$455 a month sounds cheaper than $594 a month. Over the full loan it costs about $2,400 more.</span><br>Interest is charged on what you still owe. Pay slowly, and you owe more, for longer, so the interest bill grows.</div>
+ <h2>Small payments stack</h2>
+ <p>The car is the big example, but the same trick now runs on small purchases. Buy now, pay later services split a purchase into a few instalments, often with no interest if you pay on time. One plan is harmless. The problem is stacking. Research by the Consumer Financial Protection Bureau found that about 63 percent of buy now, pay later borrowers had several loans open at the same time, and about a third borrowed from more than one company at once. Each app shows its own small payment. None of them shows the total.</p>
+ <p>So Bruno's month fills up quietly. A phone here, shoes there, a flight, a sofa, each one a modest amount leaving his account on a different day. Added together they can reach several hundred dollars a month, money that was already spent before the month began. Subscriptions do the same work in the background. Five services at $15 to $25 each is easily $105 a month, which is $1,260 a year, for things he may barely open.</p>
+ <h2>What freed payments could do</h2>
+ <p>Here is the part that should sting a little. Suppose Pete clears the stack and frees $150 a month, then saves it instead at an illustrative 8 percent a year. In ten years that is about $27,442. In twenty years it is about $88,353. Bruno's stack and Pete's savings are the same $150. One of them bought things that are gone. The other bought a balance that keeps growing.</p>
+ <p>None of this means every monthly payment is foolish. A mortgage is a monthly payment. So is a sensible car loan you can afford, taken over a term that ends while the car still has life in it. The trap is judging a purchase by the payment alone. Ask three questions instead. What is the total cost? How long am I paying? And what else is already leaving my account every month? If the answers still look fine, buy it with a clear head. If the salesperson only wants to talk about the monthly number, you now know why.</p>`,
+ sources:[
+  ["Car loan lengths compared, citing CFPB guidance","https://numverra.com/blog/car-loan-length"],
+  ["Buy now, pay later stacking evidence, citing CFPB research","https://rorlabs.io/buy-now-pay-later-what-the-evidence-shows/"],
+  ["Pencil & Profit, Episode 03 video","https://youtu.be/TC50DQjFX8w"]
+ ]
+},
+{
+ id:"levels-of-saving", cat:"Saving", ep:"Episode 04",
+ title:"What are the levels of saving?",
+ dek:"Saving is not one habit. It is a ladder, and each level changes what money can do for you. Most people are stuck between level one and two.",
+ video:"https://youtu.be/s5bQWpTGBQM", videoTitle:"6 Levels of Saving: When Your Money Starts Working Harder Than You",
+ body:`
+ <p>Advice about saving usually fails because it treats everyone the same. Save more, it says, as if a person with nothing put aside and a person with a year of expenses in the bank need the same next step. They do not. Saving has levels, and knowing which one you are on tells you what to do next. Here are six, from the ground floor to the point where your money earns more than you do.</p>
+ <h2>Level 1: Nothing put aside</h2>
+ <p>This is Bruno on a normal month. Money arrives, money leaves, and any surprise becomes debt. The Federal Reserve found that 63 percent of American adults would cover a $400 emergency with cash or its equivalent, which means a large minority would not. Level one is not a character flaw. It is usually what happens when spending comes first and saving gets the leftovers. The way out is not a bigger salary. It is changing the order, even by a small amount.</p>
+ <h2>Level 2: The first $1,000</h2>
+ <p>A starter buffer. It will not cover losing a job, but it covers the ordinary disasters, the repair, the replacement phone, the short paycheck, without a credit card. Just as important, reaching it proves your payday routine works. Pete got here by moving money first. The amount matters less than the system that produced it.</p>
+ <h2>Level 3: One month of expenses</h2>
+ <p>Now a bad month stops being a crisis. If your essential spending is $2,500 a month, this level means $2,500 set aside. Notice the target is based on what you spend, not what you earn. Two people on the same salary can need very different buffers, and the one who spends less reaches safety sooner. That is a quiet advantage nobody advertises.</p>
+ <h2>Level 4: Three to six months</h2>
+ <p>This is the level financial guidance usually points at, and for good reason. Three to six months of essential expenses turns job loss from an emergency into a problem you have time to solve. It also changes how you behave. People with a real buffer negotiate better, leave bad jobs sooner and stop accepting expensive credit out of panic. The money is doing work even while it sits still.</p>
+ <div class="math"><b class="title">The math</b><span class="big">At $2,500 a month in essential spending, level 4 means $7,500 to $15,000 put aside.</span><br>Saving $300 a month reaches $7,500 in about 25 months, before any interest. The target looks large until you divide it by a monthly amount.</div>
+ <h2>Level 5: Your money adds more than you do</h2>
+ <p>Past the safety levels, saving turns into investing for the long term, and the character of the thing changes. Early on, almost all the growth is money you put in. Later, growth on the existing balance takes over. The crossover arrives when a year's growth passes a year's contributions. If you save $300 a month, that is $3,600 a year, and at an illustrative 8 percent return the crossover balance is about $45,000, because 8 percent of $45,000 is $3,600. From there, doing nothing adds more than your monthly effort does. This is the level where time becomes your employee.</p>
+ <h2>Level 6: Growth covers your spending, then your salary</h2>
+ <p>The top of the ladder is simple arithmetic. If you spend $3,000 a month, that is $36,000 a year. At an illustrative 8 percent, a balance of about $450,000 grows by roughly that much in a year. To match a $60,000 salary at the same rate takes about $750,000. These are examples, not promises. Returns vary, bad years happen, and nobody should plan as if 8 percent arrives on schedule. But the shape is real. At some balance, growth stops being a bonus and starts being an income.</p>
+ <div class="tablewrap"><table><tr><th>Level</th><th>What it looks like</th><th>What changes</th></tr>
+ <tr><td>1</td><td>Nothing aside</td><td>Surprises become debt</td></tr>
+ <tr><td>2</td><td>First $1,000</td><td>Small emergencies are covered</td></tr>
+ <tr><td>3</td><td>One month of expenses</td><td>A bad month is survivable</td></tr>
+ <tr><td>4</td><td>Three to six months</td><td>Job loss gives you time</td></tr>
+ <tr><td>5</td><td>Growth beats contributions</td><td>Time does the heavy lifting</td></tr>
+ <tr><td>6</td><td>Growth covers spending</td><td>Money earns like a worker</td></tr></table></div>
+ <p>The useful question is not how to jump to level six. It is which level you are on, and what the next one requires. For most people reading this, the answer is level one or two, and the next step is a small automatic transfer on payday. Pete is not ahead because he earns more. He is ahead because he started climbing while Bruno was still deciding.</p>`,
+ sources:[
+  ["Federal Reserve, Economic Well-Being of U.S. Households, savings and investments section","https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm"],
+  ["Pencil & Profit, Episode 04 video","https://youtu.be/s5bQWpTGBQM"]
+ ]
+},
+{
+ id:"mcdonalds", cat:"Business", ep:"Episode 05",
+ title:"How does McDonald's actually make money?",
+ dek:"Not from burgers, mostly. The company is closer to a landlord with a famous sign, and its own annual report proves it.",
+ video:"https://youtu.be/UWXhs1Xu2Bo", videoTitle:"How McDonald's Actually Makes Money (It's Not Burgers)",
+ body:`
+ <p>Ask anyone how McDonald's makes money and they will say burgers and fries. It is the obvious answer, and it is mostly wrong. The burgers matter, because without customers there is nothing. But the company that owns the golden arches earns the bulk of its money from the people who run the restaurants, not from the people who eat in them.</p>
+ <p>About 95 percent of McDonald's restaurants are franchised. That means an independent owner puts up the money, hires the staff, buys the ingredients and takes the daily risk. McDonald's provides the brand, the menu, the systems, and very often the land and building underneath the restaurant. Then it charges for all of it, in two main ways.</p>
+ <h2>Rent first, royalties second</h2>
+ <p>The first charge is rent. Because McDonald's often owns or controls the property, the franchise owner pays to occupy it, commonly with a minimum amount plus a share that rises with sales. The second charge is a royalty, a percentage of the restaurant's sales paid for using the brand and system. There is also a smaller initial fee when a new restaurant opens.</p>
+ <p>The company's annual report puts exact figures on this. In its most recent reported year, McDonald's collected about $10.442 billion in rent from franchisees and about $6.018 billion in royalties. Initial fees added only about $88 million. Rent alone was the single biggest line in the business, larger than all the sales from the restaurants McDonald's runs itself, which came to about $9.69 billion.</p>
+ <div class="math"><b class="title">The math</b><span class="big">Rent $10.442 billion. Royalties $6.018 billion. Together, about $16.5 billion from franchisees.</span><br>Total company revenue was about $26.885 billion, so roughly six dollars in every ten came from franchise owners, not from selling food directly.</div>
+ <h2>Why the margin is the real story</h2>
+ <p>Revenue is only half the picture. What matters is how much of each dollar the company keeps. In the restaurants McDonald's operates itself, it pays for food, staff, energy and everything else, so the margin is thin, around 14.7 percent in the figures used in the video. In franchised restaurants, the owner pays those costs. McDonald's collects rent and royalties and mainly carries property costs, so the franchised margin was about 84.2 percent. Same burger, same customer, completely different economics depending on which side of the counter the company stands.</p>
+ <div class="tablewrap"><table><tr><th>Where the money came from</th><th>Amount</th></tr>
+ <tr><td>Rent from franchisees</td><td>$10.442 billion</td></tr>
+ <tr><td>Royalties from franchisees</td><td>$6.018 billion</td></tr>
+ <tr><td>Initial franchise fees</td><td>$0.088 billion</td></tr>
+ <tr><td>Sales at company run restaurants</td><td>about $9.69 billion</td></tr>
+ <tr><td>Total revenue</td><td>about $26.885 billion</td></tr></table></div>
+ <h2>Why the model is so strong</h2>
+ <p>Think about what this arrangement does to risk. If a location has a slow year, the franchise owner feels it first. Wages rise, the owner pays. Food costs jump, the owner pays. McDonald's still collects rent, with a minimum built in, and a royalty on whatever sales there are. Meanwhile the company owns a vast portfolio of well placed land, bought over decades, often on the busiest corners in town. The restaurants make the land valuable, and the land makes the income steady.</p>
+ <p>It also explains decisions that look strange from outside. McDonald's cares intensely about keeping franchise owners profitable enough to stay and expand, because a closed restaurant pays no rent. It cares about sales growth even when food margins are tight, because royalties are a percentage of sales, not of the owner's profit. And it guards the brand fiercely, because the brand is what the rent is really for.</p>
+ <h2>The lesson under the arches</h2>
+ <p>Pete finds this story useful for a simple reason. The visible product is not always the business. A burger chain turned out to be a property and licensing business with a burger chain attached. The same pattern hides in plenty of places. A gym may really sell January optimism. A printer may be cheap because the ink is the business. When you understand where the money actually comes from, prices, offers and behaviour suddenly make sense. McDonald's sells burgers to you. It sells locations, brand and certainty to its owners. The second sale is the bigger one.</p>`,
+ sources:[
+  ["McDonald's Form 10-K filing, franchised revenues table (SEC)","https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/R15.htm"],
+  ["Pencil & Profit, Episode 05 video","https://youtu.be/UWXhs1Xu2Bo"]
+ ]
+}
+];
+
+var CATS = ["All","Saving","Banks","Debt","Business"];
+var activeCat = "All", query = "";
+var listEl = document.getElementById("articleList");
+var emptyEl = document.getElementById("emptyState");
+
+function words(html){ var d=document.createElement("div"); d.innerHTML=html; return d.textContent.trim().split(/\s+/).length; }
+function readTime(a){ return Math.max(1, Math.round(words(a.body)/200)) + " min read"; }
+
+function renderFilters(){
+  var f = document.getElementById("filters"); f.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button"); b.className="chip"; b.textContent=c;
+    b.setAttribute("aria-pressed", c===activeCat ? "true":"false");
+    b.onclick=function(){ activeCat=c; renderFilters(); renderList(); };
+    f.appendChild(b);
+  });
+}
+function renderList(){
+  listEl.innerHTML="";
+  var shown = ARTICLES.filter(function(a){
+    var inCat = activeCat==="All" || a.cat===activeCat;
+    var q = query.toLowerCase();
+    var inQ = !q || (a.title+" "+a.dek+" "+a.cat).toLowerCase().indexOf(q)>-1;
+    return inCat && inQ;
+  });
+  shown.forEach(function(a,i){
+    var card=document.createElement("button"); card.className="card";
+    card.innerHTML = '<span class="num">No. '+(ARTICLES.indexOf(a)+1)+' · '+a.ep+'</span>'+
+      '<span class="cat">'+a.cat+'</span><h3>'+a.title+'</h3><p class="dek">'+a.dek+'</p>'+
+      '<span class="meta"><span>'+readTime(a)+'</span><span>Math shown</span><span>Watch the video too</span></span>';
+    card.onclick=function(){ openArticle(a.id); };
+    listEl.appendChild(card);
+  });
+  emptyEl.style.display = shown.length ? "none" : "block";
+}
+function openArticle(id){
+  var a = ARTICLES.filter(function(x){return x.id===id;})[0]; if(!a) return;
+  var idx = ARTICLES.indexOf(a);
+  var next = ARTICLES[(idx+1)%ARTICLES.length];
+  var src = a.sources.map(function(s){return '<li>'+s[0]+'<br><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[1]+'</a></li>';}).join("");
+  document.getElementById("articleBody").innerHTML =
+    '<button class="back" id="backBtn">&larr; All articles</button>'+
+    '<div><span class="cat">'+a.cat+'</span></div>'+
+    '<h1>'+a.title+'</h1><p class="standfirst">'+a.dek+'</p>'+
+    '<div class="byline"><span>Pencil &amp; Profit</span><span>'+a.ep+'</span><span>'+readTime(a)+'</span><a href="'+CHANNEL+'" target="_blank" rel="noopener">YouTube channel</a></div>'+
+    '<div class="body">'+a.body+'</div>'+
+    '<a class="watch" href="'+a.video+'" target="_blank" rel="noopener"><span class="play">&#9654;</span><span><b>Watch this one instead</b><span>'+a.videoTitle+' on YouTube</span></span></a>'+
+    '<div class="adslot" style="margin:26px 0"><b>Ad space, later</b><span>An ad would sit here, after the article, not in the middle of a sentence.</span></div>'+
+    '<div class="sources"><h2>Sources</h2><ul>'+src+'</ul><p>Checked for this pilot on 28 December 2026. Figures described as examples are illustrations of the arithmetic, not guarantees.</p></div>'+
+    '<button class="next" id="nextBtn"><small>Read next</small><b>'+next.title+'</b></button>';
+  document.getElementById("homeView").style.display="none";
+  document.getElementById("articleView").style.display="block";
+  window.scrollTo(0,0);
+  document.getElementById("backBtn").onclick=goHome;
+  document.getElementById("nextBtn").onclick=function(){ openArticle(next.id); };
+  document.title = a.title + " — Pencil & Profit";
+}
+function goHome(){
+  document.getElementById("articleView").style.display="none";
+  document.getElementById("homeView").style.display="block";
+  document.title = "Pencil & Profit — Business & money, drawn simple";
+  window.scrollTo(0,0);
+}
+document.getElementById("homeLink").onclick=function(e){ e.preventDefault(); goHome(); };
+document.getElementById("navArticles").onclick=function(){ goHome(); document.getElementById("articles").scrollIntoView({behavior:"smooth"}); };
+document.getElementById("navAbout").onclick=function(){ goHome(); document.getElementById("about").scrollIntoView({behavior:"smooth"}); };
+document.getElementById("searchForm").onsubmit=function(e){ e.preventDefault(); document.getElementById("articles").scrollIntoView({behavior:"smooth"}); };
+document.getElementById("searchInput").addEventListener("input",function(e){ query=e.target.value.trim(); renderList(); });
+window.addEventListener("scroll",function(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  document.getElementById("progress").style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+},{passive:true});
+renderFilters(); renderList();
+</script>
+</body>
+</html>
